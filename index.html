@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laura Mridha — Portfolio</title>
+    <meta name="description" content="Portfolio de Laura Mridha — Étudiante MIAGE, Développeuse Full-Stack (data/dev), recherche stage avril 2026." />
+
+    <style>
+      :root{
+        --bg: #05060b;
+        --panel: rgba(255,255,255,.06);
+        --panel2: rgba(0,0,0,.25);
+        --border: rgba(255,255,255,.10);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.68);
+        --muted2: rgba(255,255,255,.58);
+        --glow: rgba(185,198,255,.24);
+        --accent: rgba(255,255,255,.92);
+        --shadow: 0 30px 70px rgba(0,0,0,.45);
+        --radius: 22px;
+        --max: 1120px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body{
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+
+      /* =========================
+         🌌 GALAXY BACKGROUND (CSS)
+         - étoiles via radial-gradient
+         - nébuleuse via grands dégradés
+         - animation lente (safe)
+      ========================= */
+      .galaxy{
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background:
+          radial-gradient(1200px 600px at 15% 10%, rgba(185,198,255,.22), transparent 60%),
+          radial-gradient(900px 500px at 85% 15%, rgba(156,255,231,.10), transparent 55%),
+          radial-gradient(900px 650px at 65% 80%, rgba(255,120,220,.08), transparent 55%),
+          radial-gradient(1100px 700px at 20% 85%, rgba(120,150,255,.12), transparent 60%),
+          linear-gradient(to bottom, #04050a, #05060b 35%, #03040a 100%);
+      }
+
+      /* Couche d’étoiles 1 (petites) */
+      .stars, .stars::before, .stars::after{
+        content:"";
+        position:absolute;
+        inset:-30%;
+        background-repeat: repeat;
+        background-size: 260px 260px;
+        opacity: .8;
+        transform: translateZ(0);
+        filter: drop-shadow(0 0 6px rgba(185,198,255,.10));
+        animation: drift 38s linear infinite;
+        background-image:
+          radial-gradient(circle at 20px 30px, rgba(255,255,255,.85) 0 1px, transparent 2px),
+          radial-gradient(circle at 90px 120px, rgba(255,255,255,.55) 0 1px, transparent 2px),
+          radial-gradient(circle at 180px 60px, rgba(255,255,255,.70) 0 1px, transparent 2px),
+          radial-gradient(circle at 220px 200px, rgba(255,255,255,.45) 0 1px, transparent 2px),
+          radial-gradient(circle at 140px 210px, rgba(255,255,255,.75) 0 1px, transparent 2px);
+      }
+      .stars::before{
+        background-size: 340px 340px;
+        opacity: .55;
+        animation-duration: 55s;
+        filter: drop-shadow(0 0 10px rgba(156,255,231,.10));
+      }
+      .stars::after{
+        background-size: 520px 520px;
+        opacity: .35;
+        animation-duration: 80s;
+        filter: drop-shadow(0 0 12px rgba(255,120,220,.10));
+      }
+
+      @keyframes drift{
+        0%   { transform: translate3d(-1.5%, -1%, 0); }
+        50%  { transform: translate3d(1.5%, 1%, 0); }
+        100% { transform: translate3d(-1.5%, -1%, 0); }
+    }
+
+
+      /* vignette + lisibilité */
+      .overlay{
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at top, rgba(0,0,0,.15), rgba(0,0,0,.65) 70%),
+          linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.20) 35%, rgba(0,0,0,.70));
+        backdrop-filter: blur(0px);
+      }
+
+      /* =========================
+         LAYOUT
+      ========================= */
+      .wrap{
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+      }
+
+      .nav{
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+        background: rgba(5,6,11,.55);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+      }
+      .nav-inner{
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand{
+        font-weight: 650;
+        letter-spacing: .2px;
+        font-size: 14px;
+        opacity: .95;
+      }
+      .links{
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .links a{
+        color: rgba(255,255,255,.75);
+        text-decoration: none;
+        font-size: 13px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition: .2s ease;
+      }
+      .links a:hover{
+        color: rgba(255,255,255,.95);
+        background: rgba(255,255,255,.06);
+        border-color: rgba(255,255,255,.10);
+      }
+
+      main{
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 26px 18px 70px;
+      }
+
+    .panel{
+        border: 1px solid rgba(255,255,255,.12);
+        background:
+            linear-gradient(
+            to bottom right,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.02)
+            );
+        border-radius: calc(var(--radius) + 10px);
+        box-shadow:
+            0 40px 80px rgba(0,0,0,.55),
+            inset 0 1px 0 rgba(255,255,255,.08);
+        backdrop-filter: blur(22px);
+        overflow: hidden;
+        position: relative;
+    }
+
+      .panel::before{
+        content:"";
+        position:absolute;
+        inset: 0;
+        opacity:.35;
+        background: radial-gradient(circle at top, rgba(185,198,255,.25), transparent 55%);
+        pointer-events:none;
+      }
+      .panel-inner{
+        position: relative;
+        padding: 28px;
+      }
+
+      .hero-top{
+        color: rgba(255,255,255,.62);
+        font-size: 13px;
+      }
+      h1{
+        margin: 10px 0 0;
+        font-size: clamp(28px, 4.6vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -.02em;
+      }
+      .role{
+        margin: 10px 0 0;
+        font-size: clamp(16px, 2vw, 20px);
+        color: rgba(255,255,255,.78);
+      }
+      .headline{
+        margin: 16px 0 0;
+        max-width: 70ch;
+        color: rgba(255,255,255,.67);
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+      .cta{
+        margin-top: 22px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap: 10px;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: .18s ease;
+      }
+      .btn.primary{
+        background: linear-gradient(
+            to bottom,
+            rgba(255,255,255,.95),
+            rgba(230,235,255,.9)
+        );
+        color: rgba(0,0,0,.9);
+        box-shadow:
+            0 10px 30px rgba(255,255,255,.15),
+            inset 0 -1px 0 rgba(0,0,0,.12);
+    }
+
+      .btn.primary:hover{ opacity: .92; }
+      .btn.ghost{
+        border: 1px solid rgba(255,255,255,.18);
+        background: rgba(255,255,255,.06);
+        color: rgba(255,255,255,.9);
+        backdrop-filter: blur(10px);
+    }
+
+      .btn.ghost:hover{ background: rgba(255,255,255,.08); }
+
+      /* Sections */
+      .section{
+        padding: 48px 0 0;
+        scroll-margin-top: 88px;
+      }
+      .section-head{
+        margin-bottom: 18px;
+      }
+      .section-head h2{
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -.01em;
+      }
+      .section-head p{
+        margin: 8px 0 0;
+        color: rgba(255,255,255,.65);
+        line-height: 1.55;
+      }
+
+      .grid{
+        display: grid;
+        gap: 14px;
+      }
+      .grid.cols-3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .grid.cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+
+    .card{
+        border: 1px solid rgba(255,255,255,.12);
+        background:
+            linear-gradient(
+            to bottom right,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.03)
+            );
+        border-radius: calc(var(--radius) - 4px);
+        padding: 20px;
+        backdrop-filter: blur(18px);
+        box-shadow:
+            0 20px 45px rgba(0,0,0,.45),
+            inset 0 1px 0 rgba(255,255,255,.06);
+        position: relative;
+    }
+
+      .card h3{
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .card p{
+        margin: 8px 0 0;
+        color: rgba(255,255,255,.68);
+        line-height: 1.6;
+        font-size: 13px;
+      }
+      .card:hover{
+        transform: translateY(-6px);
+        box-shadow:
+            0 30px 70px rgba(0,0,0,.6),
+            inset 0 1px 0 rgba(255,255,255,.08);
+        }
+
+
+      .tags{
+        margin-top: 12px;
+        display:flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag{
+        font-size: 12px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.10);
+        background: rgba(0,0,0,.18);
+        color: rgba(255,255,255,.78);
+      }
+
+      /* Projects */
+      .project{
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .project a{
+        color: rgba(255,255,255,.9);
+        text-decoration: none;
+      }
+      .project a:hover{
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .meta{
+        font-size: 12px;
+        color: rgba(255,255,255,.58);
+      }
+      .github-link{
+        display:inline-flex;
+        align-items:center;
+        gap: 8px;
+        color: rgba(255,255,255,.74);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .github-link:hover{ color: rgba(255,255,255,.95); }
+
+      /* Contact */
+      form .row{ display:grid; gap: 10px; }
+      input, textarea{
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.10);
+        background: rgba(0,0,0,.22);
+        padding: 12px 12px;
+        color: rgba(255,255,255,.9);
+        outline: none;
+        font-size: 13px;
+      }
+      textarea{ min-height: 130px; resize: vertical; }
+      input:focus, textarea:focus{ border-color: rgba(255,255,255,.22); }
+
+      .hint{
+        margin-top: 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.10);
+        background: rgba(0,0,0,.22);
+        color: rgba(255,255,255,.62);
+        font-size: 12px;
+        padding: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px){
+        .grid.cols-3{ grid-template-columns: 1fr; }
+        .grid.cols-2{ grid-template-columns: 1fr; }
+        .panel-inner{ padding: 20px; }
+        .links{ display:none; }
+      }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    * {
+    transition:
+        color .18s ease,
+        background-color .18s ease,
+        border-color .18s ease,
+        box-shadow .25s ease,
+        transform .25s ease,
+        opacity .25s ease;
+    }
+    h1, h2, h3 {
+    text-shadow:
+        0 4px 18px rgba(0,0,0,.55);
+    }
+
+    .project a {
+        position: relative;
+    }
+
+    .project a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0%;
+    height:1px;
+    background: rgba(255,255,255,.9);
+    transition: width .25s ease;
+    }
+
+    .project a:hover::after{
+    width:100%;
+    }
+
+    </style>
+  </head>
+
+  <body>
+    <!-- 🌌 Background -->
+    <div class="galaxy" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="overlay"></div>
+    </div>
+
+    <div class="wrap">
+      <!-- NAV -->
+      <header class="nav">
+        <div class="nav-inner">
+          <div class="brand">Laura Mridha</div>
+          <nav class="links" aria-label="Navigation">
+            <a href="#home">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#skills">Compétences</a>
+            <a href="#projects">Projets</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section id="home" class="panel">
+          <div class="panel-inner">
+            <div class="hero-top">Paris, France</div>
+            <h1>Laura Mridha</h1>
+            <div class="role">Étudiante MIAGE — Développeuse Full-Stack</div>
+            <p class="headline">
+Passionnée pour les projets Backend, Frontend, Intelligence Artificielle et Data.
+Recherche d’un stage de 10 à 16 semaines à partir d’avril 2026
+            </p>
+
+            <div class="cta">
+              <a class="btn primary" href="#projects">Voir mes projets</a>
+              <a class="btn ghost" href="#contact">Me contacter</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+          <div class="section-head">
+            <h2>À propos</h2>
+            <p>Étudiante en L3 MIAGE, orientée développement web et data, avec une approche rigoureuse et concrète.</p>
+          </div>
+
+          <div class="grid cols-3">
+            <div class="card">
+              <h3>Qui je suis</h3>
+              <p>Je me forme au développement et aux systèmes d’information, avec un goût pour les projets utiles et bien structurés.</p>
+            </div>
+            <div class="card">
+              <h3>Ce que j’aime faire</h3>
+              <p>Construire des interfaces claires, développer des APIs propres, et exploiter les données pour améliorer un produit.</p>
+            </div>
+            <div class="card">
+              <h3>Objectif</h3>
+              <p>Stage en informatique (data / développement) à partir d’avril 2026, au sein d’une équipe où apprendre et contribuer.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section">
+          <div class="section-head">
+            <h2>Compétences</h2>
+            <p>Technologies et outils que j’utilise sur mes projets.</p>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Frontend</h3>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Angular</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Framer Motion</span>
+                <span class="tag">Vite</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Backend</h3>
+              <div class="tags">
+                <span class="tag">Django</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">REST API</span>
+                <span class="tag">Authentification</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Langages</h3>
+              <div class="tags">
+                <span class="tag">C</span>
+                <span class="tag">Java</span>
+                <span class="tag">PHP</span>
+                <span class="tag">SAS</span>
+                <span class="tag">C++</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Outils</h3>
+              <div class="tags">
+                <span class="tag">Git / GitHub</span>
+                <span class="tag">Vite</span>
+                <span class="tag">MacOS</span>
+                <span class="tag">VSCode</span>
+                <span class="tag">Word</span>
+                <span class="tag">Excel</span>
+                <span class="tag">PowerPoint</span>
+                <span class="tag">MySQLWorkbench</span>
+                <span class="tag">Geany</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+          <div class="section-head">
+            <h2>Projets</h2>
+            <p>
+              <a class="github-link" href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">
+                Voir tous mes projets sur GitHub
+              </a>
+            </p>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card project">
+              <h3><a href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">QuizIAcademique</a></h3>
+              <div class="meta">Full-stack • Génération de quiz (Ollama) • UI moderne</div>
+              <p>Plateforme de quiz généré par l'IA avec historique, scoring et progression (projet MIAGE).</p>
+              <div class="tags">
+                <span class="tag">Angular</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Ollama (IA)</span><span class="tag">Python</span><span class="tag">Bootstrap</span><span class="tag">HTML/CSS</span>
+              </div>
+            </div>
+
+            <div class="card project">
+              <h3><a href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">Jeu Psychologique 2D</a></h3>
+              <div class="meta">Frontend • Backend • Ollama (IA)</div>
+              <p>Conception d'un jeu d'horreur psychologique en 2D reposant sur une narration adaptative pilotée par une intelligence artificielle</p>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Ollama (IA)</span>
+              </div>
+            </div>
+
+            <div class="card project">
+              <h3><a href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">SiteWeb Compression/Décompression de fichiers</a></h3>
+              <div class="meta">Frontend • Backend • Performance</div>
+              <p>Compression/Décompression de fichiers</p>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">C++</span><span class="tag">HTML</span><span class="tag">CSS</span>
+              </div>
+            </div>
+
+            <div class="card project">
+              <h3><a href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">Gestion hospitalière</a></h3>
+              <div class="meta">Système d’information • CRUD • Modules</div>
+              <p>Gestion patients, médecins, rendez-vous, logique SI, structure claire et évolutive.</p>
+              <div class="tags">
+                <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="card project">
+              <h3><a href="https://github.com/sharikamrdh?tab=repositories" target="_blank" rel="noreferrer">Projets data / algo</a></h3>
+              <div class="meta">Algo • Graphes • Analyse</div>
+              <p>Exercices avancés : complexité, graphes, performance, visualisation et rapports.</p>
+              <div class="tags">
+                <span class="tag">C</span><span class="tag">Python</span><span class="tag">Graphes</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+          <div class="section-head">
+            <h2>Contact</h2>
+            <p>Tu peux me contacter par email ou via LinkedIn.</p>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Coordonnées</h3>
+              <p style="margin-top:10px">Email : <strong>mrdhlaura@gmail.com</strong></p>
+              <p>LinkedIn : <a class="github-link" href="https://www.linkedin.com/in/laura-mridha-83b037273/" target="_blank" rel="noreferrer">laura-mridha</a></p>
+
+              <div class="hint">
+                Option HTML/CSS : un formulaire “pur” ne peut pas envoyer d’email sans backend.
+                Pour envoyer réellement, il faut un service (EmailJS, Formspree…) ou un serveur.
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Envoyer un message</h3>
+              <!-- Sans JS/backend, ce form ne peut pas envoyer d’email.
+                   Tu peux le remplacer par un mailto: -->
+              <form action="mailto:mrdhlaura@gmail.com" method="post" enctype="text/plain">
+                <div class="row" style="margin-top:12px">
+                  <input name="name" placeholder="Ton nom" required />
+                  <input name="email" type="email" placeholder="Ton email" required />
+                  <textarea name="message" placeholder="Ton message" required></textarea>
+                  <button class="btn primary" type="submit">Envoyer</button>
+                </div>
+              </form>
+              <div class="hint">
+                Si ton navigateur ne gère pas bien mailto:, envoie directement un mail à <strong>mrdhlaura@gmail.com</strong>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="section" style="padding-bottom: 26px;">
+          <p style="color: rgba(255,255,255,.55); font-size: 12px;">
+            © <span id="y"></span> Laura Mridha — Portfolio
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // petit confort (non obligatoire)
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
